@@ -3,14 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const navlinks = [
-    { name: "Home", href: "/"},
-    { name: "About Me (Skills)", href: "/about"},
-    { name: "My Projects", href: "/projects"},
-    { name: "Photography Portfolio", href: "/photography"},
-    { name: "Contact", href: "/contact"}
-];
+import { navLinks } from "@/lib/navigation";
 
 export default function Navbar(){
     return(
@@ -18,15 +11,18 @@ export default function Navbar(){
            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
                     <Link href="/" className="text-xl font-bold text-gray-900">
-                            Portfolio
+                            Destin Bernavil - Portfolio
                         </Link>
 
-                    <div>
-                         {navlinks.map((link) => (
+                    <div className="flex gap-8">
+                         {navLinks.map((link) => (
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                className="text-gray-600 hover:text-gray-900 transition-colors"
+                                className="
+                                    text-gray-600 
+                                    hover:text-gray-900
+                                    transition-colors"
                             >
                                 {link.name}
                             </Link>
@@ -35,7 +31,6 @@ export default function Navbar(){
 
                     </div>
                 </div>
-            </div>
         </nav> 
     )
 }
