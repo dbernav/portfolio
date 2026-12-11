@@ -9,7 +9,7 @@ export default function AboutSwitcher() {
     const [index, setIndex] = useState(0);
     const cards = [<StoryCard/ >, <SkillsCard/ >, <InProgress/ >];
 
-    const handleClick = (updateIndex) => {
+    const handleClick = (updateIndex: number) => {
         setIndex(updateIndex);
     };
 
